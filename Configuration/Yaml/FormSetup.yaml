@@ -121,6 +121,14 @@ TYPO3:
                           identifier: removeButton
                           templateName: Inspector-RemoveElementEditor
           finishersDefinition:
+            SilentBotGuard:
+              implementationClassName: WapplerSystems\FormMautic\Finishers\SilentBotGuardFormFinisher
+              formEditor:
+                iconIdentifier: form-finisher
+                label: 'Silent bot guard (place before Mautic finishers)'
+                predefinedDefaults:
+                  options:
+                    mode: silent
             MauticSignIn:
               implementationClassName: WapplerSystems\FormMautic\Finishers\MauticSignInFormFinisher
               formEditor:

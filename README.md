@@ -115,6 +115,42 @@ whether an address is known.
 
 Adds the contact to the DNC list and optionally removes it from a segment.
 
+### `SilentBotGuard`
+
+Stops sign-up bots from turning the double opt-in into a mail bomb, without
+telling them. Place it **before** the Mautic finishers:
+
+```yaml
+finishers:
+  -
+    identifier: SilentBotGuard
+    options:
+      mode: silent   # or "log" to only record matches
+  -
+    identifier: MauticDoubleOptIn
+    options: { … }
+  -
+    identifier: Redirect
+    options: { pageUid: '…' }
+```
+
+When the request's user agent belongs to a browser that has been extinct for a
+decade (MSIE ≤ 10, AOL, BonEcho, Camino, Arora, Firefox/Chrome < 50, WebKit < 530,
+a `Mozilla/4` token, a UA starting with a quote …), the submission is flagged.
+`MauticDoubleOptIn` and `MauticSignIn` then do nothing, while every other
+finisher still runs: the bot gets the normal thank-you redirect and has no
+reason to change its UA list. Each match is logged as a warning with the
+reasons, the user agent and the IP.
+
+Background: these bots rotate through an old UA list while running a current
+headless browser (HTTP/2, `fetch()`, the form's JS challenge passes), so the
+claimed browser cannot be real. Measured on a production site over 8 days: all
+1,084 accepted bot submissions matched, none of the current browsers among
+~5,000 distinct user agents did.
+
+`additionalUserAgentPatterns` (reason → PCRE pattern) extends the built-in list,
+see `LegacyUserAgentDetector::DEFAULT_PATTERNS`.
+
 ## Validators
 
 | Identifier | Purpose |

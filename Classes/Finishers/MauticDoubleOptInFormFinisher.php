@@ -20,6 +20,8 @@ use WapplerSystems\FormMautic\Mautic\ContactPayloadBuilder;
  */
 class MauticDoubleOptInFormFinisher extends AbstractFinisher
 {
+    use SkipsSuspiciousSubmissionsTrait;
+
     public function __construct(
         private readonly DoubleOptInService $doubleOptIn,
         private readonly ContactPayloadBuilder $payloadBuilder,
@@ -27,6 +29,10 @@ class MauticDoubleOptInFormFinisher extends AbstractFinisher
 
     protected function executeInternal(): ?string
     {
+        if ($this->isSuspiciousSubmission()) {
+            return null;
+        }
+
         $formRuntime = $this->finisherContext->getFormRuntime();
         $emailField = (string)($this->parseOption('emailField') ?: 'email');
         $email = trim((string)($formRuntime[$emailField] ?? ''));

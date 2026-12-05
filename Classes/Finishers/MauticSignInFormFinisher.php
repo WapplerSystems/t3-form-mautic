@@ -14,6 +14,8 @@ use WapplerSystems\FormMautic\Mautic\ContactPayloadBuilder;
  */
 class MauticSignInFormFinisher extends AbstractFinisher
 {
+    use SkipsSuspiciousSubmissionsTrait;
+
     public function __construct(
         private readonly Api $api,
         private readonly ContactPayloadBuilder $payloadBuilder,
@@ -22,6 +24,9 @@ class MauticSignInFormFinisher extends AbstractFinisher
     protected function executeInternal(): ?string
     {
         $this->logger?->info('MauticSignIn: finisher invoked');
+        if ($this->isSuspiciousSubmission()) {
+            return null;
+        }
 
         $formRuntime = $this->finisherContext->getFormRuntime();
         $emailField = (string)($this->parseOption('emailField') ?: 'email');

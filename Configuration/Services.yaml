@@ -16,6 +16,9 @@ services:
   WapplerSystems\FormMautic\Finishers\MauticDoubleOptInFormFinisher:
     public: true
 
+  WapplerSystems\FormMautic\Finishers\SilentBotGuardFormFinisher:
+    public: true
+
   WapplerSystems\FormMautic\Validators\MauticEmailValidator:
     public: true
 
