@@ -44,5 +44,4 @@ jobs:
       - name: Publish ${{ env.VERSION }} to TER
         run: >
           "$(composer global config bin-dir --absolute --quiet)/tailor" ter:publish "${VERSION}"
-          --artefact="${REPOSITORY_URL}/archive/refs/tags/${VERSION}.zip"
           --comment="Release ${VERSION}, see ${REPOSITORY_URL}/releases/tag/${VERSION}"
